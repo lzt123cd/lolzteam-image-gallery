@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Галерея фотографий lzt-@123 Демо редактора темы</title>
+    <link rel="stylesheet" href="gallery.css" />
+    <script src="gallery.js" defer></script>
+  </head>
+  <body>
+    <div id="page">
+      <main>
+        <div id="top"></div>
+        <section id="form">
+          <div id="prefix">
+            <label for="choice">Префикс:</label>
+            <div class="hint">Выберите подходящий префикс</div>
+            <select id="choice">
+              <option>Обсуждение</option>
+              <option>Вопрос</option>
+              <option>Предложение</option>
+            </select>
+          </div>
+          <div id="titleBox">
+            <label for="title">Заголовок:</label>
+            <div class="hint">Сформулируйте в нескольких словах, о чём ваша тема</div>
+            <input type="text" id="title" value="Пять игровых сетапов для CS2" />
+          </div>
+          <div id="editor">
+            <div id="tools">
+              <span class="a"></span>
+              <button
+                id="single"
+                title="Заменить блок одним фото"
+                aria-label="Вставить одно фото"
+              ></button>
+              <button id="add" aria-label="Вставить галерею" aria-haspopup="dialog">
+                <img class="gallery-icon" src="assets/gallery.svg" alt="" />
+              </button>
+              <span class="b"></span>
+              <span class="c"></span>
+            </div>
+            <div id="copy">
+              <div
+                contenteditable="plaintext-only"
+                id="desc"
+                role="textbox"
+                aria-label="Текст темы"
+                spellcheck="false"
+              >
+                Какой сетап вы бы выбрали для игры в CS2?
+              </div>
+              <div id="gallery" hidden>
+                <div id="slide" role="region" aria-label="Галерея фотографий" tabindex="0">
+                  <div id="strip"></div>
+                  <button id="prev" class="arrow" aria-label="Предыдущее фото">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M15 5l-7 7 7 7" />
+                    </svg>
+                  </button>
+                  <button id="next" class="arrow" aria-label="Следующее фото">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                  <output id="count" aria-live="polite"></output>
+                  <button id="expand" aria-label="На весь экран">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" />
+                    </svg>
+                  </button>
+                  <div id="dots"></div>
+                </div>
+                <div id="editbar">
+                  <span id="summary"></span>
+                  <button id="edit">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M14 5l5 5m-16 11 5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16z" />
+                    </svg>
+                    Изменить галерею
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="actions">
+            <button id="showPreview" class="btn primary">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 12Q12 -3 22 12Q12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0" />
+              </svg>
+              Предварительный просмотр
+            </button>
+            <button id="reset" class="btn">Вернуть пример</button>
+          </div>
+        </section>
+        <section id="post" hidden>
+          <div id="postTop">
+            Предварительный просмотр
+            <button id="back" class="btn">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M14 5l5 5m-16 11 5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16z" />
+              </svg>
+              Редактировать
+            </button>
+          </div>
+          <h1 id="heading"></h1>
+          <div id="caption"></div>
+        </section>
+        <footer>
+          Демо галереи · Фотографии остаются на устройстве ·
+          <a href="#" id="credits">Авторы фото</a>
+          <div id="names" hidden>
+            Фото с Unsplash — sdl sanjaya, Đào Hiếu, Joshua Kettle, Branden Skeli, Chuck Fortner.
+          </div>
+        </footer>
+      </main>
+      <div id="tip">Вставить галерею</div>
+    </div>
+    <div id="shade" hidden>
+      <section id="panel" role="dialog" aria-modal="true" aria-labelledby="modalName">
+        <header>
+          <h2 id="modalName">
+            <img class="gallery-icon" src="assets/gallery.svg" alt="" />
+            Галерея фотографий
+          </h2>
+          <button id="close" aria-label="Закрыть">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 5l14 14M19 5L5 19" />
+            </svg>
+          </button>
+        </header>
+        <p>Выберите минимум два фото в нужном порядке.</p>
+        <div id="row">
+          <span id="attachments">Вложения</span>
+          <button id="chooseAll">Выбрать все</button>
+        </div>
+        <div id="grid"></div>
+        <button id="upload">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 4v16M4 12h16" />
+          </svg>
+          Добавить фото с устройства
+        </button>
+        <div id="bottom">
+          <span id="selected"></span>
+          <button id="remove" hidden>Удалить из темы</button>
+          <button id="cancel" class="btn">Отмена</button>
+          <button id="insert" class="btn primary">Вставить галерею</button>
+        </div>
+      </section>
+    </div>
+    <div id="viewer" hidden role="dialog" aria-label="Просмотр фото" aria-modal="true"></div>
+    <input id="files" type="file" accept="image/*" multiple hidden />
+  </body>
+</html>
